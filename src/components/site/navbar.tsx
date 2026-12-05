@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 /** The navbar of the Zenoova sites: the mark of the company, a slash, the switcher of its projects, then the links. */
 export function Navbar() {
   const sets = docSets();
-  const links = sets.map((set) => ({ label: sets.length === 1 ? "Documentation" : set.project.name, href: set.project.href }));
+  const links = sets.map((set) => ({ label: sets.length === 1 ? "Documentation" : set.project.name, href: set.href }));
   const pages = sets.flatMap((set) => set.docs.map((doc) => ({ label: doc.title, href: doc.href })));
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-background/70 backdrop-blur-xl">
