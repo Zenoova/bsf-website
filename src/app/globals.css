@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../components/arc/foundation.css";
+
+/* The site is dark only: .dark is always on <html>, and there is no light palette. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+  --font-heading: var(--font-geist-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface: var(--surface);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.11 0 0);
+  --foreground: oklch(0.97 0 0);
+  --surface: oklch(0.145 0 0);
+  --card: oklch(0.15 0 0);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.97 0 0);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.21 0 0);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.21 0 0);
+  --muted-foreground: oklch(0.69 0 0);
+  --accent: oklch(0.23 0 0);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.6 0 0);
+  --line: oklch(1 0 0 / 8%);
+  --line-strong: oklch(1 0 0 / 16%);
+  --radius: 0.75rem;
+  /* The width of the page between its two rails, and the height of the navbar. */
+  --page: 76rem;
+  --nav: 3.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: calc(var(--nav) + 1rem);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+    /* The crosses at the corners of the rails stick out of the page by a few pixels when the window is as narrow as the page: they must
+       not make it scroll sideways. `clip` (unlike `hidden`) leaves the sticky navbar alone. */
+    overflow-x: clip;
+  }
+  ::selection {
+    background: oklch(1 0 0 / 22%);
+  }
+}
+
+/*
+ * The frame of the page, as on harness.io: two thin rails run the whole height, every section is cut by a hairline, and little
+ * crosses mark the places where they meet. `rails` is the column, `rule` a line across it, `hatch` a band of diagonal strokes.
+ */
+@utility rails {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--page);
+  border-inline: 1px solid var(--line);
+  position: relative;
+}
+
+@utility rule {
+  border-top: 1px solid var(--line);
+}
+
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, var(--line) 0, var(--line) 1px, transparent 1px, transparent 7px);
+}
+
+@utility dots {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Soft light that makes the first screen feel lit from above. */
+@utility halo {
+  background: radial-gradient(60% 50% at 50% 0%, oklch(1 0 0 / 9%), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
