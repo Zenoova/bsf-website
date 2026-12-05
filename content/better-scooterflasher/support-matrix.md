@@ -19,7 +19,7 @@ summary, not the source of truth (the registry YAML files are).
 
 ## Devices
 
-All 18 models migrated from ScooterFlasher V1 (`XIAOMI_DEV` +
+All 18 models migrated from the original ScooterFlasher (`XIAOMI_DEV` +
 `NINEBOT_DEV` + `XIAOMI_V2_DEV`). Status is `experimental` for every
 listed target unless noted.
 
@@ -45,16 +45,16 @@ listed target unless noted.
 | `xiaomi-4-pro-max` | esc only | **unsupported** (pyqt6@6db108e) |
 
 "BLE unsupported" profiles have no BLE target defined at all (see
-[`migration-from-v1.md`](migration-from-v1.md)); their `notes` field
+[`migration-from-scooterflasher.md`](migration-from-scooterflasher.md)); their `notes` field
 explains why. Every ESC target's flash/RAM size is *inferred* from known
-region offsets in V1, not confirmed against a datasheet — see each
+region offsets in the original, not confirmed against a datasheet — see each
 profile's `notes`.
 
 ## Adapters
 
 | Adapter | Status | Notes |
 |---|---|---|
-| ST-Link (`stlink`) | experimental | V1's original/only adapter |
+| ST-Link (`stlink`) | experimental | The original's only adapter |
 | CMSIS-DAP (`cmsis-dap`) | experimental | OpenOCD stock config |
 | J-Link (`jlink`) | experimental | OpenOCD stock config |
 | Raspberry Pi GPIO (`raspberrypi-gpio`) | experimental | ported from better-scooterflasher-fork commit `10e16e2` |
@@ -81,7 +81,7 @@ profile's `notes`.
   `scooterflasher.backend.openocd.backend.OpenOCDBackend.identify`'s
   docstring.
 - **BLE bootloader region size is a known discrepancy** — see
-  [`migration-from-v1.md`](migration-from-v1.md#corrected-nrf51-ble-addresses-ported-from-originpyqt66db108e).
+  [`migration-from-scooterflasher.md`](migration-from-scooterflasher.md#corrected-nrf51-ble-addresses-ported-from-originpyqt66db108e).
 - **The Xiaomi 4 Pro Plus `mem2array`/"target not halted" connection is
   inferred, not confirmed** — see
-  [`migration-from-v1.md`](migration-from-v1.md#the-xiaomi-4-pro-plus--at32-bug-inferred-not-confirmed).
+  [`migration-from-scooterflasher.md`](migration-from-scooterflasher.md#the-xiaomi-4-pro-plus--at32-bug-inferred-not-confirmed).

@@ -37,7 +37,7 @@ export const projects: Project[] = [
     logo: Zap,
     repoUrl: site.repoUrl,
     docsPath: "docs",
-    order: ["index", "support-matrix", "adapters", "backup-and-recovery", "firmware-catalogs", "device-profiles", "architecture", "testing", "migration-from-v1"],
+    order: ["index", "support-matrix", "adapters", "backup-and-recovery", "firmware-catalogs", "device-profiles", "architecture", "testing", "migration-from-scooterflasher"],
   },
   { slug: "zephone", name: "ZePhone", description: "SIP softphone for every device", href: "https://zephone.zenoova.com", logo: zephoneIcon },
   { slug: "deaddrops", name: "DeadDrops", description: "A map of USB dead drops", href: "https://deaddrops.me", logo: MapPin },

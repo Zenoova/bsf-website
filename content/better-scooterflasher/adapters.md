@@ -1,11 +1,11 @@
 # Adapters
 
-ScooterFlasher V2 talks to hardware exclusively through OpenOCD. Install a
+Better ScooterFlasher talks to hardware exclusively through OpenOCD. Install a
 system OpenOCD (`openocd` on `PATH`) — check with `scooterflasher doctor`.
 
 **Voltage warning**: all documented targets in this project use 3.3V SWD
 signaling. Do not connect a 5V-signaling adapter/probe directly; use a
-level shifter or a 3.3V-native adapter. ScooterFlasher does not detect or
+level shifter or a 3.3V-native adapter. Better ScooterFlasher does not detect or
 adjust target voltage — verify your wiring against the scooter's
 documentation before connecting.
 
@@ -17,9 +17,9 @@ the same adapter flags: `--adapter`, `--adapter-serial`, `--clock-khz`,
 
 ## `--adapter stlink`
 
-Uses OpenOCD's stock `interface/stlink.cfg`. This was V1's only supported
+Uses OpenOCD's stock `interface/stlink.cfg`. This was the original's only supported
 adapter. Implemented and covered by tests against a fake subprocess;
-**not hardware-verified by V2** — see [`support-matrix.md`](support-matrix.md).
+**not hardware-verified** — see [`support-matrix.md`](support-matrix.md).
 
 Permissions on Linux: add a udev rule granting your user access to the
 ST-Link's USB device (distribution-dependent; OpenOCD's own udev rules
@@ -29,7 +29,7 @@ package usually covers this), or run as a user in the appropriate group
 ## `--adapter cmsis-dap` / `--adapter jlink`
 
 Use OpenOCD's stock `interface/cmsis-dap.cfg` / `interface/jlink.cfg`.
-Same permission considerations as ST-Link. Not hardware-verified by V2.
+Same permission considerations as ST-Link. Not hardware-verified.
 
 ## `--adapter raspberrypi-gpio`
 

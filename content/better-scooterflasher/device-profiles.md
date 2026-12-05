@@ -100,7 +100,7 @@ notes: "..."
   correct default for a freshly migrated or newly added profile.
 - **unsupported** — known not to work, or explicitly disabled (e.g. BLE on
   the Ninebot G2/F2 family and the Xiaomi V2 family — see
-  [`migration-from-v1.md`](migration-from-v1.md)).
+  [`migration-from-scooterflasher.md`](migration-from-scooterflasher.md)).
 - **unknown** — no information either way.
 
 ## Contributing a new model
@@ -115,8 +115,8 @@ notes: "..."
    have real hardware-in-the-loop evidence for `tested`.
 4. Add a golden test asserting the profile's key values (addresses,
    serial-number offsets/pattern) the way
-   `tests/unit/registry/test_builtin_profiles.py` does for the migrated V1
-   models — this is what stops a future refactor from silently drifting
+   `tests/unit/registry/test_builtin_profiles.py` does for the models
+   migrated from the original — this is what stops a future refactor from silently drifting
    the values.
 5. If any address in the profile came from reverse-engineering rather than
    a datasheet, say so in `notes` (see the existing profiles for the

@@ -61,8 +61,8 @@ an injectable `popen_factory`, so tests substitute a fake subprocess that
 returns scripted stdout/exit codes (and, for `read_memory`/`write_memory`,
 writes/reads the temp files OpenOCD would have) instead of launching a
 real `openocd`. This is how the false-success regression tests in
-`tests/unit/backend/openocd/test_runner.py` work: they assert the *exact*
-V1 failure modes (non-zero exit with no output, a critical error line with
+`tests/unit/backend/openocd/test_runner.py` work: they assert that the *exact*
+failure modes of the original (non-zero exit with no output, a critical error line with
 exit code 0, the last line of output not being dropped) are all handled
 correctly, without needing a real adapter or scooter to reproduce them.
 

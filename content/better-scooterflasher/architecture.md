@@ -1,6 +1,6 @@
 # Architecture
 
-ScooterFlasher V2 is layered so the CLI and the GUI can only reach hardware
+Better ScooterFlasher is layered so the CLI and the GUI can only reach hardware
 through one safe path. Nothing above the backend layer touches a
 subprocess, the filesystem for hardware I/O, or the network directly.
 
@@ -49,12 +49,12 @@ file under `registry/profiles/` — no application code changes. See
   `disconnect`). Used to exercise the entire flash state machine in tests
   without hardware.
 - **`OpenOCDBackend`** (`backend/openocd/`) — spawns one OpenOCD
-  subprocess per operation (the same one-shot model V1 used) rather than
+  subprocess per operation (the same one-shot model the original used) rather than
   holding a persistent session. `runner.py` reads the complete merged
   stdout+stderr stream via `Popen.communicate()` and only reports success
   when the exit code is zero *and* no critical log pattern matched — this
-  is the direct fix for V1's false-success bug (see
-  [`migration-from-v1.md`](migration-from-v1.md)). `log_patterns.py`'s
+  is the direct fix for the original's false-success bug (see
+  [`migration-from-scooterflasher.md`](migration-from-scooterflasher.md)). `log_patterns.py`'s
   pattern table is immutable (frozen dataclasses with `tuple` alternatives)
   so it cannot decay while being used to parse output, fixing a second bug
   present in both the original repo and its corrected fork.
@@ -186,11 +186,11 @@ operations are tested against `FakeBackend` through an injectable
 
 ## Attribution
 
-ScooterFlasher V2 is a from-scratch implementation. Hardware knowledge
+Better ScooterFlasher is a from-scratch implementation. Hardware knowledge
 (memory-map addresses, userdata layouts, protocol quirks) was
 reverse-engineered by the original ScooterFlasher project and its
 `origin/pyqt6` branch (GPL-3.0-or-later; "ScooterFlasher is mostly inspired
 by ReFlasher, created by ScooterHacking.org") and by
 better-scooterflasher-fork's Raspberry Pi GPIO port (commit `10e16e2`).
-See [`migration-from-v1.md`](migration-from-v1.md) for exactly what was
+See [`migration-from-scooterflasher.md`](migration-from-scooterflasher.md) for exactly what was
 ported and what was independently re-derived.

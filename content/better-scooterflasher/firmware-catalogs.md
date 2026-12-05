@@ -53,7 +53,7 @@ versions:
 ```
 
 - **`kind`** is which board the firmware is for: `drv` (the ESC/motor
-  controller — V1's own term; its bootloader files were literally named
+  controller — the original's own term; its bootloader files were literally named
   `mi_DRV.bin`/`nb_DRV.bin`), `ble` (the dashboard), or `bms` (battery
   management system). `drv`/`ble` map onto a profile's `<model_id>-esc`/
   `<model_id>-ble` targets; **`bms` has no registry target yet**, so
@@ -121,15 +121,15 @@ version is only ever fetched once.
 
 ## Provenance
 
-ScooterFlasher V1's own bundled bootloader/firmware binaries have no
+The original ScooterFlasher's own bundled bootloader/firmware binaries have no
 documented per-file source, version, or license — see
-[`migration-from-v1.md`](migration-from-v1.md) for what the audit found
+[`migration-from-scooterflasher.md`](migration-from-scooterflasher.md) for what the audit found
 (e.g. `mi_BLE.bin` and `nb_BLE.bin` are byte-identical, undocumented
-blobs). V2 never redistributed those; instead this catalog links to
+blobs). Better ScooterFlasher never redistributed those; instead this catalog links to
 [scooterhacking/firmware](https://github.com/scooterhacking/firmware),
 whose own files also carry no license declaration on GitHub — every
 `urls` entry is a link to that upstream repository's raw content (never a
 copy stored in this repository), and every `sha256` was computed locally
 from the actual downloaded bytes at import time. Adding a new entry means
 a pull request with real, working mirror URLs (and ideally a `sha256`) —
-not an assumption carried over from V1 or from scooterhacking.
+not an assumption carried over from the original or from scooterhacking.
