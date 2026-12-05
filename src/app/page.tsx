@@ -1,10 +1,10 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { ProjectLogo } from "@/components/site/logos";
+import { HomeProjects } from "@/components/site/home-projects";
 import { Section, SectionHeading } from "@/components/site/section";
 import { docSets } from "@/lib/docs";
-import { projects, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const card = "group flex flex-col gap-2 bg-background p-6 transition-colors hover:bg-surface";
 
@@ -45,20 +45,7 @@ export default function Home() {
       ))}
       <Section>
         <h2 className="border-b border-line px-6 py-4 font-mono text-xs tracking-widest text-muted-foreground uppercase">Zenoova projects</h2>
-        <ul className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {projects.map((project) => (
-            <li key={project.slug} className="grid">
-              <Link href={project.href} className={card}>
-                <span className="mb-2 flex items-center justify-between text-muted-foreground">
-                  <ProjectLogo logo={project.logo} />
-                  {project.href.startsWith("http") ? <ExternalLink className="size-3.5" aria-hidden="true" /> : null}
-                </span>
-                <span className="font-medium">{project.name}</span>
-                <span className="text-sm text-muted-foreground">{project.description}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <HomeProjects />
       </Section>
     </>
   );
