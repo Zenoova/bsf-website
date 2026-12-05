@@ -19,10 +19,14 @@ Pushing to `main` publishes the site.
 ## Add the documentation of another project
 
 1. Create `content/my-project/index.md`.
-2. In `src/lib/site.ts`, add the project (or change the existing one) with
-   `slug: "my-project"` and `href: "/my-project/"`.
+2. Add `{ slug: "my-project", name: "My Project" }` to `docProjects` in `src/lib/site.ts`.
 
-The same list fills the project switcher of the navbar.
+## The project menu
+
+The list of projects and their logos are not in this repository: the browser reads them from
+[Zenoova/projects](https://github.com/Zenoova/projects). Change them there.
+
+To try a list before publishing it, set `NEXT_PUBLIC_PROJECTS_URL` to its address.
 
 ## Run it locally
 
