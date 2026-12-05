@@ -1,7 +1,7 @@
 # bsf-website
 
 The documentation site of [Better ScooterFlasher](https://github.com/Zenoova/better-scooterflasher),
-published with GitHub Pages. Next.js (static export) and Tailwind CSS.
+published with GitHub Pages at <https://bsf.zenoova.com>. Next.js (static export) and Tailwind CSS.
 
 ## Edit the documentation
 
