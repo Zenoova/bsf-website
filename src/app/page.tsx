@@ -45,7 +45,9 @@ export default function Home() {
       ))}
       <Section>
         <h2 className="border-b border-line px-6 py-4 font-mono text-xs tracking-widest text-muted-foreground uppercase">Zenoova projects</h2>
-        <HomeProjects />
+        <div className="px-6 py-6 sm:px-10">
+          <HomeProjects />
+        </div>
       </Section>
     </>
   );

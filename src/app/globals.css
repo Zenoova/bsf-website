@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "../components/arc/foundation.css";
 
 /* The site is dark only: .dark is always on <html>, and there is no light palette. */
 @custom-variant dark (&:is(.dark *));

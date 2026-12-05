@@ -12,7 +12,7 @@ export function Navbar() {
   const links = sets.map((set) => ({ label: sets.length === 1 ? "Documentation" : set.project.name, href: set.href }));
   const pages = sets.flatMap((set) => set.docs.map((doc) => ({ label: doc.title, href: doc.href })));
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-line bg-background/70 backdrop-blur-xl has-data-[state=open]:bg-background">
       <div className="mx-auto flex h-(--nav) max-w-(--page) items-center gap-1 px-3 sm:px-5">
         <a href={site.company.url} aria-label={site.company.name} className="grid h-9 shrink-0 place-items-center rounded-lg px-2 text-foreground transition-colors hover:bg-muted/60">
           <ZenoovaMark className="h-[1.15rem] w-auto" />

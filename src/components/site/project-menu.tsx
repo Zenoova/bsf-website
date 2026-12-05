@@ -1,40 +1,39 @@
 "use client";
 
-import { Check, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import type { Projects, ZenoovaProject } from "@/lib/projects";
+import type { Logo, Projects, ZenoovaProject } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+const underline = "decoration-1 underline-offset-[5px] group-hover:underline group-aria-[current=page]:underline";
+
+function ProjectLogo({ logo }: { logo: Logo }) {
+  const className = "max-h-5 max-w-7 object-contain";
+  return (
+    <span className="flex w-7 shrink-0 justify-center">
+      {/* The logos come from the list, at addresses unknown while the site is built. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={logo.light} alt="" className={cn(className, "dark:hidden")} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={logo.dark} alt="" className={cn(className, "hidden dark:block")} />
+    </span>
+  );
+}
+
 function ProjectLink({ project, wrap }: { project: ZenoovaProject; wrap: (link: ReactNode) => ReactNode }) {
-  const current = project.id === site.projectId;
-  const className = cn("flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors hover:bg-muted/60", current && "bg-muted/40");
+  const className = "group inline-flex items-center gap-2.5 text-xl leading-8 text-foreground";
   const content = (
     <>
-      <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-surface">
-        {project.logo ? (
-          // The logos come from the list, at addresses unknown while the site is built.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={project.logo} alt="" className="size-6 rounded-[5px] object-contain" />
-        ) : (
-          <span className="font-serif text-lg" aria-hidden="true">
-            {project.name.charAt(0)}
-          </span>
-        )}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-medium text-foreground">{project.name}</span>
-        <span className="block truncate text-xs text-muted-foreground">{project.description}</span>
-      </span>
-      {current ? <Check className="size-4 shrink-0 text-muted-foreground" aria-label="Current project" /> : null}
+      {project.logo ? <ProjectLogo logo={project.logo} /> : null}
+      <span className={underline}>{project.name}</span>
     </>
   );
   // The current project is this site: stay on it rather than load its public address.
   return wrap(
-    current ? (
-      <Link href="/" className={className}>
+    project.id === site.projectId ? (
+      <Link href="/" aria-current="page" className={className}>
         {content}
       </Link>
     ) : (
@@ -45,39 +44,28 @@ function ProjectLink({ project, wrap }: { project: ZenoovaProject; wrap: (link: 
   );
 }
 
-/** The Zenoova projects, one column per section on wide screens: the content of the menu of the navbar, and of the home page. */
-export function ProjectMenu({ projects, wrap = (link) => link, surface = "bg-background" }: { projects: Projects; wrap?: (link: ReactNode) => ReactNode; surface?: string }) {
+/** The names of the Zenoova projects, one column per section: the content of the menu of the navbar, and of the home page. */
+export function ProjectMenu({ projects, wrap = (link) => link }: { projects: Projects; wrap?: (link: ReactNode) => ReactNode }) {
   if (projects.status !== "ready") {
     return (
-      <p className="px-5 py-6 text-sm text-muted-foreground" role="status">
-        {projects.status === "loading" ? (
-          "Loading the projects…"
-        ) : (
-          <>
-            The list of projects could not be loaded.{" "}
-            <a href={site.company.url} className="inline-flex items-center gap-1 text-foreground underline underline-offset-4">
-              zenoova.com
-              <ExternalLink className="size-3" aria-hidden="true" />
-            </a>
-          </>
-        )}
+      <p className="text-sm text-muted-foreground" role="status">
+        {projects.status === "loading" ? "Loading…" : "The list of projects could not be loaded."}
       </p>
     );
   }
   return (
-    <div className="grid gap-px bg-line md:grid-cols-3">
+    <div className="flex flex-col gap-x-10 gap-y-6 md:flex-row md:flex-wrap">
       {projects.sections.map((section) => (
-        <section key={section.id} className={cn("p-2.5", surface)}>
-          <h2 className="px-2.5 pt-1.5 font-mono text-xs tracking-widest text-muted-foreground uppercase">{section.title}</h2>
-          <p className="px-2.5 pt-1 pb-2.5 text-xs text-muted-foreground">{section.description}</p>
-          <ul className="flex flex-col gap-0.5">
+        <div key={section.id} className="min-w-[180px]">
+          <p className="text-sm text-muted-foreground">{section.title}</p>
+          <ul className="mt-[5px] flex flex-col items-start">
             {section.projects.map((project) => (
-              <li key={project.id}>
+              <li key={project.id} className="flex">
                 <ProjectLink project={project} wrap={wrap} />
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       ))}
     </div>
   );
