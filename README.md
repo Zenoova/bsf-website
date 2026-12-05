@@ -24,7 +24,7 @@ Pushing to `main` publishes the site.
 ## The project menu
 
 The list of projects and their logos are not in this repository: the browser reads them from
-[Zenoova/projects](https://github.com/Zenoova/projects). Change them there.
+`database/` in [Zenoova/zenoova](https://github.com/Zenoova/zenoova). Change them there.
 
 To try a list before publishing it, set `NEXT_PUBLIC_PROJECTS_URL` to its address.
 

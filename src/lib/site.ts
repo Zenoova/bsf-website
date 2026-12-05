@@ -7,8 +7,8 @@ export const site = {
   company: { name: "Zenoova", url: "https://zenoova.com" },
   /** The id of this project in the list of the Zenoova projects. */
   projectId: "better-scooterflasher",
-  /** That list, shared by the sites of Zenoova and read by the browser: https://github.com/Zenoova/projects */
-  projectsUrl: process.env.NEXT_PUBLIC_PROJECTS_URL ?? "https://zenoova.github.io/projects/projects.json",
+  /** That list, shared by the sites of Zenoova and read by the browser: https://github.com/Zenoova/zenoova */
+  projectsUrl: process.env.NEXT_PUBLIC_PROJECTS_URL ?? "https://zenoova.github.io/zenoova/database/projects.json",
 } as const;
 
 export type DocProject = {
