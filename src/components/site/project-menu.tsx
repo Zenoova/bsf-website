@@ -44,8 +44,8 @@ function ProjectLink({ project, wrap }: { project: ZenoovaProject; wrap: (link: 
   );
 }
 
-/** The names of the Zenoova projects, one column per section: the content of the menu of the navbar, and of the home page. */
-export function ProjectMenu({ projects, wrap = (link) => link }: { projects: Projects; wrap?: (link: ReactNode) => ReactNode }) {
+/** The names of the Zenoova projects, one column per section: the content of the menu of the navbar. */
+export function ProjectMenu({ projects, wrap }: { projects: Projects; wrap: (link: ReactNode) => ReactNode }) {
   if (projects.status !== "ready") {
     return (
       <p className="text-sm text-muted-foreground" role="status">

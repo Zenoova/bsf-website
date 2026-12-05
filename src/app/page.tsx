@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { HomeProjects } from "@/components/site/home-projects";
 import { Section, SectionHeading } from "@/components/site/section";
 import { docSets } from "@/lib/docs";
 import { site } from "@/lib/site";
@@ -43,12 +42,6 @@ export default function Home() {
           </ul>
         </Section>
       ))}
-      <Section>
-        <h2 className="border-b border-line px-6 py-4 font-mono text-xs tracking-widest text-muted-foreground uppercase">Zenoova projects</h2>
-        <div className="px-6 py-6 sm:px-10">
-          <HomeProjects />
-        </div>
-      </Section>
     </>
   );
 }
